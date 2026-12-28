@@ -3,634 +3,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HisabKhata AI | Smart SME Operations Suite</title>
+  <title>BizPulse AI — 5-in-1 Smart SME Operations Hub</title>
   <script src="https://tailwindcss.com"></script>
   <script src="https://jsdelivr.net"></script>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', 'Hind Siliguri', sans-serif; background-color: #f4fbf8; }
-    .tab-active { background-color: #059669; color: white; }
-    .tab-inactive { background-color: white; color: #334155; }
+    body { font-family: 'Inter', 'Hind Siliguri', sans-serif; background-color: #f8fafc; }
+    .card { background: white; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
   </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body class="text-slate-800 pb-16">
 
-  <header class="bg-white border-b border-emerald-100 sticky top-0 z-20 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+  <!-- Top Navbar -->
+  <header class="bg-emerald-900 text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xl shadow-sm shrink-0">হি</div>
+        <div class="bg-emerald-500 text-emerald-950 font-bold w-10 h-10 rounded-xl flex items-center justify-center text-xl">B</div>
         <div>
-          <input id="brand-name-input" type="text" value="HisabKhata AI" onchange="saveBrandName()" class="font-bold text-base sm:text-xl leading-tight text-slate-900 bg-transparent border-b border-transparent hover:border-emerald-400 focus:border-emerald-600 focus:outline-none w-44 sm:w-64" />
-          <p id="ui-subtitle" class="text-xs text-emerald-600 font-medium">5-in-1 Smart SME Operations Hub</p>
+          <h1 class="text-xl font-bold tracking-tight" data-i18n="appTitle">BizPulse AI</h1>
+          <p class="text-xs text-emerald-200" data-i18n="appSub">5-in-1 Smart SME Business Command Center</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="toggleLanguage()" id="lang-toggle-btn" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg font-semibold shadow-sm transition">বাংলায় দেখুন</button>
-        <button onclick="resetDemoData()" id="ui-reset-btn" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg font-medium transition">Reset Demo</button>
+      <div class="flex items-center gap-3">
+        <button onclick="toggleLang()" id="langBtn" class="bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 px-3 py-1.5 rounded-lg text-sm font-semibold transition">
+          বাংলায় দেখুন
+        </button>
+        <button onclick="resetDemo()" class="bg-rose-600 hover:bg-rose-500 px-3 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="resetBtn">
+          Reset Demo
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-      <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm">
-        <p id="kpi-1-lbl" class="text-xs text-slate-500 font-medium">Overdue Cash Alert</p>
-        <p id="kpi-overdue" class="text-lg sm:text-xl font-bold text-red-600 mt-0.5">Tk 0</p>
+  <main class="max-w-7xl mx-auto px-4 mt-6 space-y-8">
+    <!-- Executive KPI Overview -->
+    <section class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div class="card p-4 border-l-4 border-l-amber-500">
+        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiOwed">Total Owed</p>
+        <p class="text-xl font-bold text-slate-800 mt-1" id="kpiTotalOwed">Tk 0</p>
       </div>
-      <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm">
-        <p id="kpi-2-lbl" class="text-xs text-slate-500 font-medium">Low-Stock Items</p>
-        <p id="kpi-lowstock" class="text-lg sm:text-xl font-bold text-amber-600 mt-0.5">0 Items</p>
+      <div class="card p-4 border-l-4 border-l-rose-500">
+        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiOverdue">Overdue Cash</p>
+        <p class="text-xl font-bold text-rose-600 mt-1" id="kpiTotalOverdue">Tk 0</p>
       </div>
-      <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm">
-        <p id="kpi-3-lbl" class="text-xs text-slate-500 font-medium">Pending Follow-Ups</p>
-        <p id="kpi-leads" class="text-lg sm:text-xl font-bold text-blue-600 mt-0.5">0 Leads</p>
+      <div class="card p-4 border-l-4 border-l-orange-500">
+        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiStock">Low Stock Alerts</p>
+        <p class="text-xl font-bold text-orange-600 mt-1" id="kpiLowStock">0</p>
       </div>
-      <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm">
-        <p id="kpi-4-lbl" class="text-xs text-slate-500 font-medium">Unresolved Complaints</p>
-        <p id="kpi-complaints" class="text-lg sm:text-xl font-bold text-rose-600 mt-0.5">0 Urgent</p>
+      <div class="card p-4 border-l-4 border-l-blue-500">
+        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiLeads">Pending Follow-Ups</p>
+        <p class="text-xl font-bold text-blue-600 mt-1" id="kpiPendingLeads">0</p>
       </div>
-    </div>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-8">
-      <button onclick="switchTab('invoices')" id="btn-invoices" class="tab-active py-3.5 px-4 rounded-xl font-semibold text-sm shadow-sm transition text-left">
-        <span id="nav-1-title">1. Cash Flow</span><br><span id="nav-1-sub" class="text-xs font-normal opacity-85">Invoice Tracker</span>
-      </button>
-      <button onclick="switchTab('inventory')" id="btn-inventory" class="tab-inactive py-3.5 px-4 rounded-xl font-semibold text-sm shadow-sm border border-emerald-100 transition text-left">
-        <span id="nav-2-title">2. Inventory</span><br><span id="nav-2-sub" class="text-xs font-normal opacity-75">Low-Stock Alerts</span>
-      </button>
-      <button onclick="switchTab('pricing')" id="btn-pricing" class="tab-inactive py-3.5 px-4 rounded-xl font-semibold text-sm shadow-sm border border-emerald-100 transition text-left">
-        <span id="nav-3-title">3. Pricing</span><br><span id="nav-3-sub" class="text-xs font-normal opacity-75">Break-Even Calc</span>
-      </button>
-      <button onclick="switchTab('leads')" id="btn-leads" class="tab-inactive py-3.5 px-4 rounded-xl font-semibold text-sm shadow-sm border border-emerald-100 transition text-left">
-        <span id="nav-4-title">4. Sales Leads</span><br><span id="nav-4-sub" class="text-xs font-normal opacity-75">Follow-Up Desk</span>
-      </button>
-      <button onclick="switchTab('complaints')" id="btn-complaints" class="tab-inactive col-span-2 sm:col-span-1 py-3.5 px-4 rounded-xl font-semibold text-sm shadow-sm border border-emerald-100 transition text-left">
-        <span id="nav-5-title">5. Support</span><br><span id="nav-5-sub" class="text-xs font-normal opacity-75">Complaint Finder</span>
-      </button>
-    </div>
+      <div class="card p-4 border-l-4 border-l-purple-500 col-span-2 md:col-span-1">
+        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiComplaints">Urgent Complaints</p>
+        <p class="text-xl font-bold text-purple-600 mt-1" id="kpiUrgentComplaints">0</p>
+      </div>
+    </section>
 
-    <section id="tab-invoices" class="space-y-6">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <!-- PROBLEM 1: CASH FLOW -->
+    <section class="card p-6">
+      <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-4 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 1 of 5</span>
+          <h2 class="text-lg font-bold mt-1" data-i18n="p1Title">Cash Flow: Customer Invoice & Overdue Tracker</h2>
+        </div>
+        <div class="text-sm font-semibold text-emerald-700">
+          <span data-i18n="paidLabel">Total Paid:</span> <span id="totalPaidDisplay">Tk 0</span>
+        </div>
+      </div>
+
+      <form onsubmit="addInvoice(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+        <input type="text" id="invClient" placeholder="Customer Name (e.g., Rahim Traders)" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="number" id="invAmount" placeholder="Amount in Tk (e.g., 5000)" required min="1" class="border rounded-lg px-3 py-2 text-sm">
+        <select id="invStatus" class="border rounded-lg px-3 py-2 text-sm">
+          <option value="OVERDUE">Overdue (Unpaid Late)</option>
+          <option value="PENDING">Pending (Due Soon)</option>
+          <option value="PAID">Paid</option>
+        </select>
+        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition" data-i18n="addInvBtn">+ Add Invoice</button>
+      </form>
+
+      <div id="invoiceList" class="space-y-2"></div>
+    </section>
+    <!-- PROBLEM 2: INVENTORY -->
+    <section class="card p-6">
+      <div class="border-b pb-4 mb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 2 of 5</span>
+        <h2 class="text-lg font-bold mt-1" data-i18n="p2Title">Inventory: Stock & Reorder Alert System</h2>
+      </div>
+
+      <form onsubmit="addStockItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+        <input type="text" id="itemName" placeholder="Product Name (e.g., Notebooks)" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="number" id="itemQty" placeholder="Current Stock (e.g., 12)" required min="0" class="border rounded-lg px-3 py-2 text-sm">
+        <input type="number" id="itemMin" placeholder="Reorder Alert Level (e.g., 10)" required min="1" class="border rounded-lg px-3 py-2 text-sm">
+        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition" data-i18n="addStockBtn">+ Add Product</button>
+      </form>
+
+      <div id="stockList" class="space-y-2"></div>
+    </section>
+
+    <!-- PROBLEM 3: PRICING & BREAK-EVEN -->
+    <section class="card p-6">
+      <div class="border-b pb-4 mb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 3 of 5</span>
+        <h2 class="text-lg font-bold mt-1" data-i18n="p3Title">Pricing: Smart Price & Break-Even Calculator</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Unit Making Cost (Tk)</label>
+              <input type="number" id="unitCost" value="50" min="1" oninput="calcPricing()" class="w-full border rounded-lg px-3 py-2 text-sm mt-1">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Monthly Fixed Costs (Tk)</label>
+              <input type="number" id="fixedCost" value="10000" min="0" oninput="calcPricing()" class="w-full border rounded-lg px-3 py-2 text-sm mt-1">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Your Selling Price (Tk)</label>
+              <input type="number" id="sellPrice" value="100" min="1" oninput="calcPricing()" class="w-full border rounded-lg px-3 py-2 text-sm mt-1">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Target Profit Margin (%)</label>
+              <input type="number" id="targetMargin" value="40" min="1" max="90" oninput="calcPricing()" class="w-full border rounded-lg px-3 py-2 text-sm mt-1">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border">
+            <div>
+              <p class="text-xs text-slate-500">Profit / Unit</p>
+              <p class="text-lg font-bold" id="profitPerUnit">Tk 50</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">Break-Even Point</p>
+              <p class="text-lg font-bold text-emerald-700" id="breakEvenUnits">200 units</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">Recommended Price</p>
+              <p class="text-lg font-bold text-blue-700" id="recPrice">Tk 84</p>
+            </div>
+          </div>
+          <p id="pricingWarning" class="text-xs font-semibold text-rose-600 hidden"></p>
+        </div>
+
+        <div class="bg-white p-3 rounded-xl border">
+          <canvas id="breakEvenChart" height="180"></canvas>
+        </div>
+      </div>
+    </section>
+    <!-- PROBLEM 4: SALES LEADS -->
+    <section class="card p-6">
+      <div class="border-b pb-4 mb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 4 of 5</span>
+        <h2 class="text-lg font-bold mt-1" data-i18n="p4Title">Sales: Customer Lead & Follow-Up Tracker</h2>
+      </div>
+
+      <form onsubmit="addLead(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+        <input type="text" id="leadName" placeholder="Buyer Name (e.g., Nadia Islam)" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="text" id="leadPhone" placeholder="Phone (e.g., 01711-000000)" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="text" id="leadNote" placeholder="Inquiry (e.g., Asked wholesale price)" required class="border rounded-lg px-3 py-2 text-sm">
+        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition" data-i18n="addLeadBtn">+ Save Lead</button>
+      </form>
+
+      <div id="leadList" class="space-y-2"></div>
+    </section>
+
+    <!-- PROBLEM 5: CUSTOMER COMPLAINTS -->
+    <section class="card p-6">
+      <div class="border-b pb-4 mb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 5 of 5</span>
+        <h2 class="text-lg font-bold mt-1" data-i18n="p5Title">Customers: AI Smart Complaint Triage & Reply Desk</h2>
+      </div>
+
+      <form onsubmit="addMessage(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+        <input type="text" id="msgSender" placeholder="Customer Name" required class="border rounded-lg px-3 py-2 text-sm">
+        <input type="text" id="msgText" placeholder="Message (e.g., My order arrived broken!)" required class="sm:col-span-2 border rounded-lg px-3 py-2 text-sm">
+        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition" data-i18n="analyzeMsgBtn">Analyze & Add</button>
+      </form>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div id="messageList" class="space-y-2"></div>
+        <div class="bg-slate-50 border rounded-xl p-4 flex flex-col justify-between">
           <div>
-            <span id="p1-tag" class="text-xs font-bold uppercase tracking-wider text-emerald-600">Problem 1 of 5 • Cash Flow</span>
-            <h2 id="p1-title" class="text-2xl font-bold text-slate-900">Customer Invoice & Overdue Tracker</h2>
-            <p id="p1-desc" class="text-sm text-slate-500">Track credit sales, highlight overdue payments, and monitor total owed cash.</p>
+            <span class="text-xs font-bold uppercase text-emerald-700">AI Suggested Reply Draft</span>
+            <textarea id="replyDraftBox" rows="4" class="w-full mt-2 border rounded-lg p-3 text-sm bg-white" placeholder="Click any customer message on the left to generate a reply..."></textarea>
           </div>
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <p id="lbl-owed" class="text-xs text-slate-500">Total Owed</p>
-              <p id="inv-total-owed" class="font-bold text-base sm:text-lg text-slate-800">Tk 0</p>
-            </div>
-            <div class="bg-red-50 p-3 rounded-xl border border-red-200">
-              <p id="lbl-overdue" class="text-xs text-red-600 font-medium">Overdue</p>
-              <p id="inv-overdue" class="font-bold text-base sm:text-lg text-red-700">Tk 0</p>
-            </div>
-            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200">
-              <p id="lbl-paid" class="text-xs text-emerald-600 font-medium">Paid</p>
-              <p id="inv-paid" class="font-bold text-base sm:text-lg text-emerald-700">Tk 0</p>
-            </div>
-          </div>
-        </div>
-        <form onsubmit="addInvoice(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6 bg-slate-50 p-4 rounded-xl">
-          <input type="text" id="inv-client" placeholder="Customer / Invoice Name" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <input type="number" id="inv-amount" placeholder="Amount (Tk)" required min="1" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <select id="inv-status" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-            <option value="OVERDUE" id="opt-overdue">Overdue</option>
-            <option value="PENDING" id="opt-pending">Pending (Due Soon)</option>
-            <option value="PAID" id="opt-paid">Paid</option>
-          </select>
-          <button type="submit" id="btn-add-inv" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">+ Add Invoice</button>
-        </form>
-        <div id="invoice-list" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <section id="tab-inventory" class="hidden space-y-6">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <span id="p2-tag" class="text-xs font-bold uppercase tracking-wider text-emerald-600">Problem 2 of 5 • Inventory</span>
-            <h2 id="p2-title" class="text-2xl font-bold text-slate-900">Stock & Reorder Alert System</h2>
-            <p id="p2-desc" class="text-sm text-slate-500">Simulate sales and get instant warnings before shelves go empty.</p>
-          </div>
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <p id="lbl-tracked" class="text-xs text-slate-500">Tracked</p>
-              <p id="stock-tracked" class="font-bold text-lg text-slate-800">0</p>
-            </div>
-            <div class="bg-red-50 p-3 rounded-xl border border-red-200">
-              <p id="lbl-reorder" class="text-xs text-red-600 font-medium">Need Reorder</p>
-              <p id="stock-reorder" class="font-bold text-lg text-red-700">0</p>
-            </div>
-            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200">
-              <p id="lbl-healthy" class="text-xs text-emerald-600 font-medium">Healthy</p>
-              <p id="stock-healthy" class="font-bold text-lg text-emerald-700">0</p>
-            </div>
-          </div>
-        </div>
-        <form onsubmit="addStockItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6 bg-slate-50 p-4 rounded-xl">
-          <input type="text" id="prod-name" placeholder="Product Name (e.g., Notebooks)" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <input type="number" id="prod-qty" placeholder="Current Stock Qty" required min="0" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <input type="number" id="prod-min" placeholder="Reorder Threshold (e.g., 10)" required min="1" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <button type="submit" id="btn-add-prod" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">+ Add Product</button>
-        </form>
-        <div id="inventory-list" class="space-y-3"></div>
-      </div>
-    </section>
-        <section id="tab-pricing" class="hidden space-y-6">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
-        <div class="mb-6">
-          <span id="p3-tag" class="text-xs font-bold uppercase tracking-wider text-emerald-600">Problem 3 of 5 • Pricing & Profitability</span>
-          <h2 id="p3-title" class="text-2xl font-bold text-slate-900">Smart Price & Break-Even Calculator</h2>
-          <p id="p3-desc" class="text-sm text-slate-500">Ensure your selling price covers both unit manufacturing costs and monthly fixed costs.</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="space-y-4 bg-slate-50 p-5 rounded-xl border border-slate-200">
-            <div>
-              <label id="lbl-unit-cost" class="block text-xs font-semibold text-slate-600 mb-1">Unit Cost (Tk per item)</label>
-              <input type="number" id="calc-unit-cost" value="50" min="1" oninput="updateBreakEven()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-            </div>
-            <div>
-              <label id="lbl-fixed-cost" class="block text-xs font-semibold text-slate-600 mb-1">Monthly Fixed Costs (Rent, Salaries in Tk)</label>
-              <input type="number" id="calc-fixed-cost" value="10000" min="0" oninput="updateBreakEven()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-            </div>
-            <div>
-              <label id="lbl-sell-price" class="block text-xs font-semibold text-slate-600 mb-1">Selling Price (Tk per item)</label>
-              <input type="number" id="calc-sell-price" value="100" min="1" oninput="updateBreakEven()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-            </div>
-            <div>
-              <label id="lbl-margin" class="block text-xs font-semibold text-slate-600 mb-1">Target Profit Margin (%)</label>
-              <input type="number" id="calc-margin" value="40" min="1" max="90" oninput="suggestPrice()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-              <p id="suggested-price-text" class="text-xs text-emerald-700 font-medium mt-1">Recommended Price for 40% margin: Tk 84</p>
-            </div>
-          </div>
-
-          <div class="lg:col-span-2 space-y-4">
-            <div class="grid grid-cols-3 gap-3 text-center">
-              <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200">
-                <p id="lbl-unit-profit" class="text-xs text-emerald-700">Profit / Unit</p>
-                <p id="res-unit-profit" class="font-bold text-lg text-emerald-800">Tk 50</p>
-              </div>
-              <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
-                <p id="lbl-be-units" class="text-xs text-amber-700">Break-Even Units</p>
-                <p id="res-breakeven-units" class="font-bold text-lg text-amber-800">200 units</p>
-              </div>
-              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <p id="lbl-be-rev" class="text-xs text-slate-600">Break-Even Revenue</p>
-                <p id="res-breakeven-rev" class="font-bold text-lg text-slate-800">Tk 20,000</p>
-              </div>
-            </div>
-            <div id="pricing-alert" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
-            <div class="bg-white p-4 rounded-xl border border-slate-200 h-64">
-              <canvas id="breakEvenChart"></canvas>
-            </div>
-          </div>
+          <button onclick="copyReply()" class="mt-3 self-end bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+            Copy Reply Text
+          </button>
         </div>
       </div>
     </section>
 
-    <section id="tab-leads" class="hidden space-y-6">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <span id="p4-tag" class="text-xs font-bold uppercase tracking-wider text-emerald-600">Problem 4 of 5 • Sales Pipeline</span>
-            <h2 id="p4-title" class="text-2xl font-bold text-slate-900">Customer Lead & Follow-Up Tracker</h2>
-            <p id="p4-desc" class="text-sm text-slate-500">Never lose a buyer on paper notes—track inquiries and flag pending follow-ups.</p>
-          </div>
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <p id="lbl-lead-total" class="text-xs text-slate-500">Total Leads</p>
-              <p id="lead-total" class="font-bold text-lg text-slate-800">0</p>
-            </div>
-            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
-              <p id="lbl-lead-pending" class="text-xs text-amber-700 font-medium">Follow Up Today</p>
-              <p id="lead-pending" class="font-bold text-lg text-amber-800">0</p>
-            </div>
-            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200">
-              <p id="lbl-lead-contacted" class="text-xs text-emerald-600 font-medium">Contacted</p>
-              <p id="lead-contacted" class="font-bold text-lg text-emerald-700">0</p>
-            </div>
-          </div>
-        </div>
-        <form onsubmit="addLead(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6 bg-slate-50 p-4 rounded-xl">
-          <input type="text" id="lead-name" placeholder="Buyer Name" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <input type="text" id="lead-phone" placeholder="Phone / Contact" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <input type="text" id="lead-note" placeholder="Inquiry (e.g., Asked for bulk price)" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <button type="submit" id="btn-add-lead" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">+ Save Lead</button>
-        </form>
-        <div id="leads-list" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <section id="tab-complaints" class="hidden space-y-6">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100">
-        <div class="mb-6">
-          <span id="p5-tag" class="text-xs font-bold uppercase tracking-wider text-emerald-600">Problem 5 of 5 • Customer Retention</span>
-          <h2 id="p5-title" class="text-2xl font-bold text-slate-900">Smart Inbox & Complaint Triage Desk</h2>
-          <p id="p5-desc" class="text-sm text-slate-500">Automatically detects angry/urgent complaints buried inside routine messages and drafts instant replies.</p>
-        </div>
-        <form onsubmit="addMessage(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6 bg-slate-50 p-4 rounded-xl">
-          <input type="text" id="msg-sender" placeholder="Customer Name" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <input type="text" id="msg-text" placeholder="Paste message (English or বাংলা)" required class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-          <button type="submit" id="btn-add-msg" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition">Analyze Message</button>
-        </form>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h3 id="lbl-inbox" class="font-bold text-sm text-slate-700">Customer Inbox (Complaints Pinned Top)</h3>
-              <label class="text-xs flex items-center gap-1.5 text-slate-600 cursor-pointer">
-                <input type="checkbox" id="filter-complaints" onchange="renderMessages()" class="rounded text-emerald-600" />
-                <span id="lbl-filter-comp">Show Complaints Only</span>
-              </label>
-            </div>
-            <div id="messages-list" class="space-y-3"></div>
-          </div>
-          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span id="lbl-reply-assist" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Smart Reply Assistant</span>
-                <span id="reply-badge" class="text-xs px-2 py-0.5 rounded bg-slate-200 text-slate-700">Select a message</span>
-              </div>
-              <p id="selected-msg-preview" class="text-xs text-slate-500 italic mb-3">Click any message on the left to generate a tailored response.</p>
-              <textarea id="draft-reply-box" rows="6" class="w-full p-3 rounded-lg border border-slate-300 text-sm bg-white" placeholder="Draft reply will appear here..."></textarea>
-            </div>
-            <div class="mt-3 flex justify-end gap-2">
-              <button onclick="copyReply()" id="btn-copy-reply" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">Copy & Mark Resolved</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
-    <script>
-    let currentLang = localStorage.getItem('hk_lang') || 'en';
-
-    const I18N = {
+  <script>
+    let currentLang = 'en';
+    const i18n = {
       en: {
-        toggleBtn: 'বাংলায় দেখুন',
-        subtitle: '5-in-1 Smart SME Operations Hub',
-        resetBtn: 'Reset Demo',
-        kpi1: 'Overdue Cash Alert', kpi2: 'Low-Stock Items', kpi3: 'Pending Follow-Ups', kpi4: 'Unresolved Complaints',
-        nav1Title: '1. Cash Flow', nav1Sub: 'Invoice Tracker',
-        nav2Title: '2. Inventory', nav2Sub: 'Low-Stock Alerts',
-        nav3Title: '3. Pricing', nav3Sub: 'Break-Even Calc',
-        nav4Title: '4. Sales Leads', nav4Sub: 'Follow-Up Desk',
-        nav5Title: '5. Support', nav5Sub: 'Complaint Finder',
-        p1Tag: 'Problem 1 of 5 • Cash Flow',
-        p1Title: 'Customer Invoice & Overdue Tracker',
-        p1Desc: 'Track credit sales, highlight overdue payments, and monitor total owed cash.',
-        lblOwed: 'Total Owed', lblOverdue: 'Overdue', lblPaid: 'Paid',
-        phInvClient: 'Customer / Invoice Name', phInvAmount: 'Amount (Tk)',
-        optOverdue: 'Overdue', optPending: 'Pending (Due Soon)', optPaid: 'Paid',
-        btnAddInv: '+ Add Invoice', btnMarkPaid: 'Mark Paid',
-        p2Tag: 'Problem 2 of 5 • Inventory',
-        p2Title: 'Stock & Reorder Alert System',
-        p2Desc: 'Simulate sales and get instant warnings before shelves go empty.',
-        lblTracked: 'Tracked', lblReorder: 'Need Reorder', lblHealthy: 'Healthy',
-        phProdName: 'Product Name (e.g., Notebooks)', phProdQty: 'Current Stock Qty', phProdMin: 'Reorder Threshold (e.g., 10)',
-        btnAddProd: '+ Add Product',
-        p3Tag: 'Problem 3 of 5 • Pricing & Profitability',
-        p3Title: 'Smart Price & Break-Even Calculator',
-        p3Desc: 'Ensure your selling price covers both unit manufacturing costs and monthly fixed costs.',
-        lblUnitCost: 'Unit Cost (Tk per item)', lblFixedCost: 'Monthly Fixed Costs (Rent, Salaries in Tk)',
-        lblSellPrice: 'Selling Price (Tk per item)', lblMargin: 'Target Profit Margin (%)',
-        lblUnitProfit: 'Profit / Unit', lblBeUnits: 'Break-Even Units', lblBeRev: 'Break-Even Revenue',
-        p4Tag: 'Problem 4 of 5 • Sales Pipeline',
-        p4Title: 'Customer Lead & Follow-Up Tracker',
-        p4Desc: 'Never lose a buyer on paper notes—track inquiries and flag pending follow-ups.',
-        lblLeadTotal: 'Total Leads', lblLeadPending: 'Follow Up Today', lblLeadContacted: 'Contacted',
-        phLeadName: 'Buyer Name', phLeadPhone: 'Phone / Contact', phLeadNote: 'Inquiry (e.g., Asked for bulk price)',
-        btnAddLead: '+ Save Lead', btnMarkContacted: 'Mark Contacted',
-        p5Tag: 'Problem 5 of 5 • Customer Retention',
-        p5Title: 'Smart Inbox & Complaint Triage Desk',
-        p5Desc: 'Automatically detects angry/urgent complaints buried inside routine messages and drafts instant replies.',
-        phMsgSender: 'Customer Name', phMsgText: 'Paste message (English or বাংলা)',
-        btnAddMsg: 'Analyze Message', lblInbox: 'Customer Inbox (Complaints Pinned Top)',
-        lblFilterComp: 'Show Complaints Only', lblReplyAssist: 'Smart Reply Assistant',
-        btnCopyReply: 'Copy & Mark Resolved'
+        appTitle: "BizPulse AI",
+        appSub: "5-in-1 Smart SME Business Command Center",
+        resetBtn: "Reset Demo",
+        kpiOwed: "Total Owed",
+        kpiOverdue: "Overdue Cash",
+        kpiStock: "Low Stock Alerts",
+        kpiLeads: "Pending Follow-Ups",
+        kpiComplaints: "Urgent Complaints",
+        paidLabel: "Total Paid:",
+        p1Title: "Cash Flow: Customer Invoice & Overdue Tracker",
+        p2Title: "Inventory: Stock & Reorder Alert System",
+        p3Title: "Pricing: Smart Price & Break-Even Calculator",
+        p4Title: "Sales: Customer Lead & Follow-Up Tracker",
+        p5Title: "Customers: AI Smart Complaint Triage & Reply Desk",
+        addInvBtn: "+ Add Invoice",
+        addStockBtn: "+ Add Product",
+        addLeadBtn: "+ Save Lead",
+        analyzeMsgBtn: "Analyze & Add"
       },
       bn: {
-        toggleBtn: 'View in English',
-        subtitle: '৫-ইন-১ স্মার্ট ব্যবসা পরিচালনা ড্যাশবোর্ড',
-        resetBtn: 'রিসেট ডেমো',
-        kpi1: 'মেয়াদোত্তীর্ণ বকেয়া', kpi2: 'স্টক শেষের পথে', kpi3: 'আজকের ফলো-আপ', kpi4: 'জরুরি অভিযোগ',
-        nav1Title: '১. ক্যাশ ফ্লো', nav1Sub: 'বকেয়া ও ইনভয়েস',
-        nav2Title: '২. ইনভেন্টরি', nav2Sub: 'স্টক অ্যালার্ট',
-        nav3Title: '৩. প্রাইসিং', nav3Sub: 'ব্রেক-ইভেন হিসাব',
-        nav4Title: '৪. সেলস লিড', nav4Sub: 'ক্রেতা ফলো-আপ',
-        nav5Title: '৫. কাস্টমার সাপোর্ট', nav5Sub: 'অভিযোগ শনাক্তকরণ',
-        p1Tag: 'সমস্যা ১/৫ • ক্যাশ ফ্লো',
-        p1Title: 'কাস্টমার ইনভয়েস ও বকেয়া ট্র্যাকার',
-        p1Desc: 'বাকিতে বিক্রির হিসাব রাখুন, মেয়াদোত্তীর্ণ বকেয়া চিহ্নিত করুন এবং মোট পাওনা দেখুন।',
-        lblOwed: 'মোট পাওনা', lblOverdue: 'মেয়াদোত্তীর্ণ বকেয়া', lblPaid: 'পরিশোধিত',
-        phInvClient: 'ক্রেতা বা ইনভয়েসের নাম', phInvAmount: 'টাকার পরিমাণ (Tk)',
-        optOverdue: 'মেয়াদোত্তীর্ণ (Overdue)', optPending: 'বকেয়া (Pending)', optPaid: 'পরিশোধিত (Paid)',
-        btnAddInv: '+ ইনভয়েস যোগ করুন', btnMarkPaid: 'পরিশোধিত করুন',
-        p2Tag: 'সমস্যা ২/৫ • ইনভেন্টরি',
-        p2Title: 'স্টক ও রি-অর্ডার সতর্কতা সিস্টেম',
-        p2Desc: 'পণ্য শেষ হওয়ার আগেই তাৎক্ষণিক সতর্কবার্তা পান।',
-        lblTracked: 'মোট পণ্য', lblReorder: 'রি-অর্ডার প্রয়োজন', lblHealthy: 'পর্যাপ্ত স্টক',
-        phProdName: 'পণ্যের নাম (যেমন: খাতা)', phProdQty: 'বর্তমান স্টক সংখ্যা', phProdMin: 'সতর্কতা সীমা (যেমন: ১০)',
-        btnAddProd: '+ পণ্য যোগ করুন',
-        p3Tag: 'সমস্যা ৩/৫ • প্রাইসিং ও লাভ-ক্ষতি',
-        p3Title: 'স্মার্ট বিক্রয়মূল্য ও ব্রেক-ইভেন ক্যালকুলেটর',
-        p3Desc: 'পণ্য উৎপাদন খরচ ও মাসিক স্থায়ী খরচ (ভাড়া, বেতন) সমন্বয় করে সঠিক বিক্রয়মূল্য নির্ধারণ করুন।',
-        lblUnitCost: 'প্রতি পণ্যের উৎপাদন খরচ (টাকা)', lblFixedCost: 'মাসিক স্থায়ী খরচ (ভাড়া, বেতন - টাকা)',
-        lblSellPrice: 'বিক্রয়মূল্য (প্রতি পণ্য - টাকা)', lblMargin: 'কাঙ্ক্ষিত লাভের হার (%)',
-        lblUnitProfit: 'প্রতি পণ্যে লাভ', lblBeUnits: 'ব্রেক-ইভেন ইউনিট', lblBeRev: 'ব্রেক-ইভেন বিক্রি',
-        p4Tag: 'সমস্যা ৪/৫ • সেলস পাইপলাইন',
-        p4Title: 'ক্রেতা লিড ও ফলো-আপ ট্র্যাকার',
-        p4Desc: 'আগ্রহী ক্রেতাদের তথ্য সংরক্ষণ করুন এবং আজকের ফলো-আপ তালিকা দেখুন।',
-        lblLeadTotal: 'মোট ক্রেতা', lblLeadPending: 'আজ ফলো-আপ করুন', lblLeadContacted: 'যোগাযোগ হয়েছে',
-        phLeadName: 'ক্রেতার নাম', phLeadPhone: 'মোবাইল নম্বর', phLeadNote: 'ক্রেতার চাহিদা (যেমন: পাইকারি দাম জানতে চেয়েছেন)',
-        btnAddLead: '+ লিড সেভ করুন', btnMarkContacted: 'যোগাযোগ সম্পন্ন',
-        p5Tag: 'সমস্যা ৫/৫ • কাস্টমার সেবা',
-        p5Title: 'স্মার্ট ইনবক্স ও অভিযোগ শনাক্তকরণ ডেস্ক',
-        p5Desc: 'সাধারণ মেসেজের ভিড়ে জরুরি অভিযোগ স্বয়ংক্রিয়ভাবে খুঁজে বের করুন এবং দ্রুত উত্তর তৈরি করুন।',
-        phMsgSender: 'ক্রেতার নাম', phMsgText: 'ক্রেতার মেসেজ লিখুন (বাংলা বা English)',
-        btnAddMsg: 'মেসেজ বিশ্লেষণ করুন', lblInbox: 'কাস্টমার ইনবক্স (অভিযোগ সবার উপরে)',
-        lblFilterComp: 'শুধুমাত্র অভিযোগ দেখান', lblReplyAssist: 'স্মার্ট রিপ্লাই অ্যাসিস্ট্যান্ট',
-        btnCopyReply: 'উত্তর কপি ও সমাধান করুন'
+        appTitle: "বিজপালস AI (BizPulse)",
+        appSub: "ক্ষুদ্র ও মাঝারি ব্যবসার ৫-ইন-১ স্মার্ট ড্যাশবোর্ড",
+        resetBtn: "ডেমো রিসেট",
+        kpiOwed: "মোট বকেয়া (Owed)",
+        kpiOverdue: "মেয়াদোত্তীর্ণ বকেয়া",
+        kpiStock: "স্টক সতর্কতা",
+        kpiLeads: "ফলো-আপ বাকি",
+        kpiComplaints: "জরুরি অভিযোগ",
+        paidLabel: "মোট পরিশোধিত:",
+        p1Title: "১. ক্যাশ ফ্লো: বকেয়া ইনভয়েস ট্র্যাকার",
+        p2Title: "২. ইনভেন্টরি: স্টক ও রি-অর্ডার অ্যালার্ট",
+        p3Title: "৩. প্রাইসিং: বিক্রয়মূল্য ও ব্রেক-ইভেন ক্যালকুলেটর",
+        p4Title: "৪. সেলস: কাস্টমার লিড ও ফলো-আপ ট্র্যাকার",
+        p5Title: "৫. কাস্টমার সাপোর্ট: অভিযোগ শনাক্তকরণ ও রিপ্লাই",
+        addInvBtn: "+ ইনভয়েস যোগ করুন",
+        addStockBtn: "+ পণ্য যোগ করুন",
+        addLeadBtn: "+ লিড সেভ করুন",
+        analyzeMsgBtn: "বিশ্লেষণ ও যোগ করুন"
       }
     };
 
-    function applyLanguage() {
-      const t = I18N[currentLang];
-      document.getElementById('lang-toggle-btn').innerText = t.toggleBtn;
-      document.getElementById('ui-subtitle').innerText = t.subtitle;
-      document.getElementById('ui-reset-btn').innerText = t.resetBtn;
-      document.getElementById('kpi-1-lbl').innerText = t.kpi1;
-      document.getElementById('kpi-2-lbl').innerText = t.kpi2;
-      document.getElementById('kpi-3-lbl').innerText = t.kpi3;
-      document.getElementById('kpi-4-lbl').innerText = t.kpi4;
-
-      document.getElementById('nav-1-title').innerText = t.nav1Title;
-      document.getElementById('nav-1-sub').innerText = t.nav1Sub;
-      document.getElementById('nav-2-title').innerText = t.nav2Title;
-      document.getElementById('nav-2-sub').innerText = t.nav2Sub;
-      document.getElementById('nav-3-title').innerText = t.nav3Title;
-      document.getElementById('nav-3-sub').innerText = t.nav3Sub;
-      document.getElementById('nav-4-title').innerText = t.nav4Title;
-      document.getElementById('nav-4-sub').innerText = t.nav4Sub;
-      document.getElementById('nav-5-title').innerText = t.nav5Title;
-      document.getElementById('nav-5-sub').innerText = t.nav5Sub;
-
-      document.getElementById('p1-tag').innerText = t.p1Tag;
-      document.getElementById('p1-title').innerText = t.p1Title;
-      document.getElementById('p1-desc').innerText = t.p1Desc;
-      document.getElementById('lbl-owed').innerText = t.lblOwed;
-      document.getElementById('lbl-overdue').innerText = t.lblOverdue;
-      document.getElementById('lbl-paid').innerText = t.lblPaid;
-      document.getElementById('inv-client').placeholder = t.phInvClient;
-      document.getElementById('inv-amount').placeholder = t.phInvAmount;
-      document.getElementById('opt-overdue').innerText = t.optOverdue;
-      document.getElementById('opt-pending').innerText = t.optPending;
-      document.getElementById('opt-paid').innerText = t.optPaid;
-      document.getElementById('btn-add-inv').innerText = t.btnAddInv;
-
-      document.getElementById('p2-tag').innerText = t.p2Tag;
-      document.getElementById('p2-title').innerText = t.p2Title;
-      document.getElementById('p2-desc').innerText = t.p2Desc;
-      document.getElementById('lbl-tracked').innerText = t.lblTracked;
-      document.getElementById('lbl-reorder').innerText = t.lblReorder;
-      document.getElementById('lbl-healthy').innerText = t.lblHealthy;
-      document.getElementById('prod-name').placeholder = t.phProdName;
-      document.getElementById('prod-qty').placeholder = t.phProdQty;
-      document.getElementById('prod-min').placeholder = t.phProdMin;
-      document.getElementById('btn-add-prod').innerText = t.btnAddProd;
-
-      document.getElementById('p3-tag').innerText = t.p3Tag;
-      document.getElementById('p3-title').innerText = t.p3Title;
-      document.getElementById('p3-desc').innerText = t.p3Desc;
-      document.getElementById('lbl-unit-cost').innerText = t.lblUnitCost;
-      document.getElementById('lbl-fixed-cost').innerText = t.lblFixedCost;
-      document.getElementById('lbl-sell-price').innerText = t.lblSellPrice;
-      document.getElementById('lbl-margin').innerText = t.lblMargin;
-      document.getElementById('lbl-unit-profit').innerText = t.lblUnitProfit;
-      document.getElementById('lbl-be-units').innerText = t.lblBeUnits;
-      document.getElementById('lbl-be-rev').innerText = t.lblBeRev;
-
-      document.getElementById('p4-tag').innerText = t.p4Tag;
-      document.getElementById('p4-title').innerText = t.p4Title;
-      document.getElementById('p4-desc').innerText = t.p4Desc;
-      document.getElementById('lbl-lead-total').innerText = t.lblLeadTotal;
-      document.getElementById('lbl-lead-pending').innerText = t.lblLeadPending;
-      document.getElementById('lbl-lead-contacted').innerText = t.lblLeadContacted;
-      document.getElementById('lead-name').placeholder = t.phLeadName;
-      document.getElementById('lead-phone').placeholder = t.phLeadPhone;
-      document.getElementById('lead-note').placeholder = t.phLeadNote;
-      document.getElementById('btn-add-lead').innerText = t.btnAddLead;
-
-      document.getElementById('p5-tag').innerText = t.p5Tag;
-      document.getElementById('p5-title').innerText = t.p5Title;
-      document.getElementById('p5-desc').innerText = t.p5Desc;
-      document.getElementById('msg-sender').placeholder = t.phMsgSender;
-      document.getElementById('msg-text').placeholder = t.phMsgText;
-      document.getElementById('btn-add-msg').innerText = t.btnAddMsg;
-      document.getElementById('lbl-inbox').innerText = t.lblInbox;
-      document.getElementById('lbl-filter-comp').innerText = t.lblFilterComp;
-      document.getElementById('lbl-reply-assist').innerText = t.lblReplyAssist;
-      document.getElementById('btn-copy-reply').innerText = t.btnCopyReply;
-
-      renderInvoices();
-      renderInventory();
-      updateBreakEven();
-      renderLeads();
-      renderMessages();
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'bn' : 'en';
-      localStorage.setItem('hk_lang', currentLang);
-      applyLanguage();
-    }
-
-    const savedBrand = localStorage.getItem('hk_brand');
-    if (savedBrand) document.getElementById('brand-name-input').value = savedBrand;
-
-    function saveBrandName() {
-      const val = document.getElementById('brand-name-input').value.trim() || 'HisabKhata AI';
-      localStorage.setItem('hk_brand', val);
-    }
-
-    const DEFAULT_DATA = {
+    const defaultData = {
       invoices: [
-        { id: 101, client: 'Invoice #101 - Delta Traders (Demo)', amount: 5000, status: 'OVERDUE', days: 32 },
-        { id: 102, client: 'Invoice #102 - Metro Mart (Demo)', amount: 7000, status: 'OVERDUE', days: 14 },
-        { id: 103, client: 'Invoice #103 - Green Leaf Cafe (Demo)', amount: 3000, status: 'PAID', days: 0 }
+        { id: 1, client: "Invoice 101 — Karwan Bazar Store", amount: 5000, status: "OVERDUE" },
+        { id: 2, client: "Invoice 102 — Uttara Mart", amount: 7000, status: "OVERDUE" },
+        { id: 3, client: "Invoice 103 — Dhanmondi Books", amount: 3000, status: "PAID" }
       ],
-      inventory: [
-        { name: 'Notebooks (A4 Ruled)', qty: 4, min: 10, max: 50 },
-        { name: 'Gel Pens (Box)', qty: 31, min: 15, max: 50 },
-        { name: 'Document Folders', qty: 20, min: 10, max: 50 }
+      stock: [
+        { id: 1, name: "Notebooks (A4)", qty: 7, min: 10 },
+        { id: 2, name: "Ballpoint Pens", qty: 62, min: 20 },
+        { id: 3, name: "Document Folders", qty: 39, min: 15 }
       ],
       leads: [
-        { name: 'Buyer A (Demo)', phone: '01700-000001', note: 'Asked for wholesale price of 200 units', status: 'FOLLOW UP' },
-        { name: 'Buyer B (Demo)', phone: '01700-000002', note: 'Visited shop yesterday, wants catalog', status: 'FOLLOW UP' },
-        { name: 'Buyer C (Demo)', phone: '01700-000003', note: 'Called for delivery charges', status: 'CONTACTED' }
+        { id: 1, name: "Lead A — Tanvir Ahmed", phone: "01712-345678", note: "Asked for wholesale price", status: "FOLLOW_UP" },
+        { id: 2, name: "Lead B — Sumaiya Akter", phone: "01819-876543", note: "Visited the shop yesterday", status: "FOLLOW_UP" },
+        { id: 3, name: "Lead C — Rafiqul Islam", phone: "01911-223344", note: "Called for catalog", status: "CONTACTED" }
       ],
       messages: [
-        { id: 1, sender: 'Customer 1 (Demo)', text: 'My order #402 arrived broken and leaking! Very disappointed.', type: 'COMPLAINT', resolved: false },
-        { id: 2, sender: 'Customer 2 (Demo)', text: 'আগামীকাল দোকান কয়টায় খুলবে?', type: 'QUESTION', resolved: false },
-        { id: 3, sender: 'Customer 3 (Demo)', text: 'Great service and super fast delivery, thanks!', type: 'PRAISE', resolved: true }
+        { id: 1, sender: "Arif", text: "My order arrived broken! Please fix this.", type: "COMPLAINT" },
+        { id: 2, sender: "Mitu", text: "What time do you open tomorrow?", type: "QUESTION" },
+        { id: 3, sender: "Sajid", text: "Great service and fast delivery, thanks!", type: "PRAISE" }
       ]
     };
 
-    let invoices = JSON.parse(localStorage.getItem('hk_invoices')) || structuredClone(DEFAULT_DATA.invoices);
-    let inventory = JSON.parse(localStorage.getItem('hk_inventory')) || structuredClone(DEFAULT_DATA.inventory);
-    let leads = JSON.parse(localStorage.getItem('hk_leads')) || structuredClone(DEFAULT_DATA.leads);
-    let messages = JSON.parse(localStorage.getItem('hk_messages')) || structuredClone(DEFAULT_DATA.messages);
+    let state = JSON.parse(localStorage.getItem('bizpulse_state')) || JSON.parse(JSON.stringify(defaultData));
+    let beChart = null;
 
     function saveState() {
-      localStorage.setItem('hk_invoices', JSON.stringify(invoices));
-      localStorage.setItem('hk_inventory', JSON.stringify(inventory));
-      localStorage.setItem('hk_leads', JSON.stringify(leads));
-      localStorage.setItem('hk_messages', JSON.stringify(messages));
+      localStorage.setItem('bizpulse_state', JSON.stringify(state));
+      renderAll();
     }
 
-    function resetDemoData() {
-      localStorage.removeItem('hk_invoices');
-      localStorage.removeItem('hk_inventory');
-      localStorage.removeItem('hk_leads');
-      localStorage.removeItem('hk_messages');
-      invoices = structuredClone(DEFAULT_DATA.invoices);
-      inventory = structuredClone(DEFAULT_DATA.inventory);
-      leads = structuredClone(DEFAULT_DATA.leads);
-      messages = structuredClone(DEFAULT_DATA.messages);
-      applyLanguage();
+    function resetDemo() {
+      state = JSON.parse(JSON.stringify(defaultData));
+      saveState();
     }
 
-    function switchTab(tabId) {
-      ['invoices', 'inventory', 'pricing', 'leads', 'complaints'].forEach(id => {
-        document.getElementById('tab-' + id).classList.add('hidden');
-        const btn = document.getElementById('btn-' + id);
-        btn.classList.remove('tab-active');
-        btn.classList.add('tab-inactive', 'border', 'border-emerald-100');
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'bn' : 'en';
+      document.getElementById('langBtn').innerText = currentLang === 'en' ? 'বাংলায় দেখুন' : 'Switch to English';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.innerText = i18n[currentLang][key];
       });
-      document.getElementById('tab-' + tabId).classList.remove('hidden');
-      const activeBtn = document.getElementById('btn-' + tabId);
-      activeBtn.classList.remove('tab-inactive', 'border', 'border-emerald-100');
-      activeBtn.classList.add('tab-active');
-      if (tabId === 'pricing') updateBreakEven();
     }
-    function renderInvoices() {
-  const list = document.getElementById('invoice-list');
-  let owed = 0, over = 0, paid = 0;
-  list.innerHTML = invoices.map((x, i) => {
-    if (x.status === 'PAID') paid += x.amount;
-    else { owed += x.amount; if (x.status === 'OVERDUE') over += x.amount; }
-    return `<div class="p-3 rounded-xl border ${x.status==='OVERDUE'?'bg-red-50':'bg-emerald-50'} flex justify-between">
-      <span><b>${x.client}</b> - Tk ${x.amount}</span>
-      <div><span class="text-xs font-bold px-2 py-1 rounded bg-white border">${x.status}</span>
-      ${x.status!=='PAID'?`<button onclick="markInvoicePaid(${i})" class="ml-2 text-xs bg-emerald-600 text-white px-2 py-1 rounded">Paid</button>`:''}</div></div>`;
-  }).join('');
-  document.getElementById('inv-total-owed').innerText = 'Tk ' + owed;
-  document.getElementById('inv-overdue').innerText = 'Tk ' + over;
-  document.getElementById('inv-paid').innerText = 'Tk ' + paid;
-  document.getElementById('kpi-overdue').innerText = 'Tk ' + over;
-  saveState();
-}
-function addInvoice(e) { e.preventDefault(); invoices.unshift({ id: Date.now(), client: inv-client.value, amount: +document.getElementById('inv-amount').value, status: document.getElementById('inv-status').value, days: 15 }); e.target.reset(); renderInvoices(); }
-function markInvoicePaid(i) { invoices[i].status = 'PAID'; renderInvoices(); }
 
-function renderInventory() {
-  let lowCount = 0, okCount = 0;
-  document.getElementById('inventory-list').innerHTML = inventory.map((x, i) => {
-    const low = x.qty <= x.min; low ? lowCount++ : okCount++;
-    return `<div class="p-3 rounded-xl border ${low?'bg-red-50':'bg-white'} flex justify-between">
-      <span><b>${x.name}</b>: ${x.qty} left (Min: ${x.min})</span>
-      <div><button onclick="sellStock(${i})" class="bg-slate-800 text-white text-xs px-2 py-1 rounded">-1</button>
-      <button onclick="restockItem(${i})" class="bg-emerald-600 text-white text-xs px-2 py-1 rounded mx-1">+10</button>
-      <span class="text-xs font-bold px-2 py-1 rounded ${low?'bg-red-600 text-white':'bg-emerald-100'}">${low?'REORDER':'OK'}</span></div></div>`;
-  }).join('');
-  document.getElementById('stock-tracked').innerText = inventory.length;
-  document.getElementById('stock-reorder').innerText = lowCount;
-  document.getElementById('stock-healthy').innerText = okCount;
-  document.getElementById('kpi-lowstock').innerText = lowCount + ' Items';
-  saveState();
-}
-function addStockItem(e) { e.preventDefault(); inventory.unshift({ name: document.getElementById('prod-name').value, qty: +document.getElementById('prod-qty').value, min: +document.getElementById('prod-min').value, max: 50 }); e.target.reset(); renderInventory(); }
-function sellStock(i) { if (inventory[i].qty > 0) inventory[i].qty--; renderInventory(); }
-function restockItem(i) { inventory[i].qty += 10; renderInventory(); }
+    // 1. Invoices
+    function addInvoice(e) {
+      e.preventDefault();
+      state.invoices.unshift({
+        id: Date.now(),
+        client: document.getElementById('invClient').value,
+        amount: Number(document.getElementById('invAmount').value),
+        status: document.getElementById('invStatus').value
+      });
+      e.target.reset();
+      saveState();
+    }
+    function markPaid(id) {
+      const inv = state.invoices.find(i => i.id === id);
+      if (inv) inv.status = 'PAID';
+      saveState();
+    }
 
-let beChart = null;
-function suggestPrice() {
-  const c = +document.getElementById('calc-unit-cost').value || 0, m = +document.getElementById('calc-margin').value || 0;
-  if (m < 100) document.getElementById('suggested-price-text').innerText = 'Recommended: Tk ' + Math.ceil(c / (1 - m / 100));
-}
-function updateBreakEven() {
-  suggestPrice();
-  const c = +document.getElementById('calc-unit-cost').value || 0, f = +document.getElementById('calc-fixed-cost').value || 0, p = +document.getElementById('calc-sell-price').value || 0;
-  const prof = p - c, alertEl = document.getElementById('pricing-alert');
-  document.getElementById('res-unit-profit').innerText = 'Tk ' + prof;
-  if (prof <= 0) { alertEl.classList.remove('hidden'); alertEl.innerText = 'Price is below unit cost!'; return; }
-  alertEl.classList.add('hidden');
-  const u = Math.ceil(f / prof);
-  document.getElementById('res-breakeven-units').innerText = u + ' units';
-  document.getElementById('res-breakeven-rev').innerText = 'Tk ' + (u * p);
-  if (beChart) beChart.destroy();
-  beChart = new Chart(document.getElementById('breakEvenChart'), {
-    type: 'line', data: { labels: [0, u, u * 2], datasets: [{ label: 'Sales', data: [0, u * p, u * 2 * p], borderColor: '#059669' }, { label: 'Cost', data: [f, f + u * c, f + u * 2 * c], borderColor: '#ef4444' }] },
-    options: { responsive: true, maintainAspectRatio: false }
-  });
-}
+    // 2. Inventory
+    function addStockItem(e) {
+      e.preventDefault();
+      state.stock.unshift({
+        id: Date.now(),
+        name: document.getElementById('itemName').value,
+        qty: Number(document.getElementById('itemQty').value),
+        min: Number(document.getElementById('itemMin').value)
+      });
+      e.target.reset();
+      saveState();
+    }
+    function updateStock(id, delta) {
+      const item = state.stock.find(s => s.id === id);
+      if (item) item.qty = Math.max(0, item.qty + delta);
+      saveState();
+    }
 
-function renderLeads() {
-  let pend = 0, done = 0;
-  document.getElementById('leads-list').innerHTML = leads.map((x, i) => {
-    x.status === 'FOLLOW UP' ? pend++ : done++;
-    return `<div class="p-3 rounded-xl border ${x.status==='FOLLOW UP'?'bg-amber-50':'bg-emerald-50'} flex justify-between">
-      <span><b>${x.name}</b> (${x.phone}) - ${x.note}</span>
-      <button onclick="markLeadContacted(${i})" class="text-xs font-bold px-3 py-1 rounded bg-emerald-600 text-white">${x.status}</button></div>`;
-  }).join('');
-  document.getElementById('lead-total').innerText = leads.length;
-  document.getElementById('lead-pending').innerText = pend;
-  document.getElementById('lead-contacted').innerText = done;
-  document.getElementById('kpi-leads').innerText = pend + ' Leads';
-  saveState();
-}
-function addLead(e) { e.preventDefault(); leads.unshift({ name: document.getElementById('lead-name').value, phone: document.getElementById('lead-phone').value, note: document.getElementById('lead-note').value, status: 'FOLLOW UP' }); e.target.reset(); renderLeads(); }
-function markLeadContacted(i) { leads[i].status = 'CONTACTED'; renderLeads(); }
+    // 3. Pricing & Break-Even
+    function calcPricing() {
+      const unitCost = Number(document.getElementById('unitCost').value) || 0;
+      const fixedCost = Number(document.getElementById('fixedCost').value) || 0;
+      const sellPrice = Number(document.getElementById('sellPrice').value) || 0;
+      const margin = Number(document.getElementById('targetMargin').value) || 0;
 
-let selectedMsgId = null;
-function renderMessages() {
-  const onlyComp = document.getElementById('filter-complaints').checked;
-  let urg = 0; messages.forEach(m => { if (m.type === 'COMPLAINT' && !m.resolved) urg++; });
-  document.getElementById('kpi-complaints').innerText = urg + ' Urgent';
-  document.getElementById('messages-list').innerHTML = [...messages].sort((a, b) => a.type === 'COMPLAINT' ? -1 : 1).filter(m => !onlyComp || m.type === 'COMPLAINT').map(m =>
-    `<div onclick="selectMessage(${m.id})" class="cursor-pointer p-3 rounded-xl border ${m.type==='COMPLAINT'?'bg-red-50':'bg-white'}">
-      <b>${m.sender}</b> <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-200">${m.type}</span>
-      <p class="text-xs mt-1">${m.text}</p></div>`).join('');
-  saveState();
-}
-function addMessage(e) {
-  e.preventDefault();
-  const s = document.getElementById('msg-sender').value, tx = document.getElementById('msg-text').value;
-  const bad = ['broken', 'late', 'damaged', 'wrong', 'refund', 'bad', 'ভাঙ্গা', 'নষ্ট', 'দেরি', 'ভুল', 'ফেরত', 'খারাপ'];
-  const type = bad.some(w => tx.toLowerCase().includes(w)) ? 'COMPLAINT' : (tx.includes('?') ? 'QUESTION' : 'PRAISE');
-  const m = { id: Date.now(), sender: s, text: tx, type, resolved: false };
-  messages.unshift(m); e.target.reset(); renderMessages(); selectMessage(m.id);
-}
-function selectMessage(id) {
-  selectedMsgId = id;
-  const m = messages.find(x => x.id === id); if (!m) return;
-  document.getElementById('reply-badge').innerText = m.type;
-  document.getElementById('selected-msg-preview').innerText = m.text;
-  document.getElementById('draft-reply-box').value = m.type === 'COMPLAINT'
-    ? `Hello ${m.sender}, we are sorry for the issue. Please share your order ID for a replacement or refund.`
-    : `Hello ${m.sender}, thank you for contacting us! We will assist you shortly.`;
-}
-function copyReply() {
-  navigator.clipboard.writeText(document.getElementById('draft-reply-box').value);
-  const m = messages.find(x => x.id === selectedMsgId); if (m) m.resolved = true;
-  renderMessages(); alert('Copied!');
-}
-applyLanguage();
-</script>
+      const profit = sellPrice - unitCost;
+      const recPrice = margin < 100 ? Math.ceil(unitCost / (1 - margin / 100)) : unitCost * 2;
+      document.getElementById('profitPerUnit').innerText = `Tk ${profit}`;
+      document.getElementById('recPrice').innerText = `Tk ${recPrice}`;
+
+      const warnEl = document.getElementById('pricingWarning');
+      let beUnits = 0;
+
+      if (profit <= 0) {
+        document.getElementById('breakEvenUnits').innerText = "Never (Loss)";
+        warnEl.innerText = "Warning: Selling price does not cover unit making cost!";
+        warnEl.classList.remove('hidden');
+      } else {
+        beUnits = Math.ceil(fixedCost / profit);
+        document.getElementById('breakEvenUnits').innerText = `${beUnits} units`;
+        warnEl.classList.add('hidden');
+      }
+
+      const maxUnits = Math.max(beUnits * 2, 100);
+      const labels = [0, Math.round(maxUnits * 0.25), Math.round(maxUnits * 0.5), Math.round(maxUnits * 0.75), maxUnits];
+      const salesData = labels.map(u => u * sellPrice);
+      const costData = labels.map(u => fixedCost + u * unitCost);
+
+      if (beChart) beChart.destroy();
+      const ctx = document.getElementById('breakEvenChart').getContext('2d');
+      beChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels.map(u => `${u} u`),
+          datasets: [
+            { label: 'Total Sales (Tk)', data: salesData, borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', tension: 0.1 },
+            { label: 'Total Cost (Tk)', data: costData, borderColor: '#e11d48', backgroundColor: 'rgba(225,29,72,0.1)', tension: 0.1 }
+          ]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+    // 4. Leads
+    function addLead(e) {
+      e.preventDefault();
+      state.leads.unshift({
+        id: Date.now(),
+        name: document.getElementById('leadName').value,
+        phone: document.getElementById('leadPhone').value,
+        note: document.getElementById('leadNote').value,
+        status: "FOLLOW_UP"
+      });
+      e.target.reset();
+      saveState();
+    }
+    function markContacted(id) {
+      const lead = state.leads.find(l => l.id === id);
+      if (lead) lead.status = 'CONTACTED';
+      saveState();
+    }
+
+    // 5. Complaints AI Classifier
+    function classifyText(text) {
+      const t = text.toLowerCase();
+      const complaintWords = ['broken', 'late', 'wrong', 'bad', 'damage', 'refund', 'missing', 'worst', 'issue', 'problem', 'ভাঙ্গা', 'নষ্ট', 'দেরি', 'ভুল', 'সমস্যা'];
+      const praiseWords = ['thanks', 'thank', 'great', 'good', 'awesome', 'love', 'fast', 'ধন্যবাদ', 'ভালো', 'দারুণ'];
+      if (complaintWords.some(w => t.includes(w))) return 'COMPLAINT';
+      if (praiseWords.some(w => t.includes(w))) return 'PRAISE';
+      return 'QUESTION';
+    }
+
+    function addMessage(e) {
+      e.preventDefault();
+      const sender = document.getElementById('msgSender').value;
+      const text = document.getElementById('msgText').value;
+      const type = classifyText(text);
+      state.messages.unshift({ id: Date.now(), sender, text, type });
+      e.target.reset();
+      saveState();
+      selectMessage(state.messages[0].id);
+    }
+
+    function selectMessage(id) {
+      const msg = state.messages.find(m => m.id === id);
+      if (!msg) return;
+      let draft = "";
+      if (msg.type === 'COMPLAINT') {
+        draft = `Hello ${msg.sender}, we are truly sorry for the trouble with your order. Please share your order number so we can send a free replacement or resolve this immediately.`;
+      } else if (msg.type === 'PRAISE') {
+        draft = `Thank you so much ${msg.sender}! We are thrilled you had a great experience and look forward to serving you again.`;
+      } else {
+        draft = `Hello ${msg.sender}, thank you for reaching out! Our shop is open daily from 10:00 AM to 9:00 PM. Let us know how we can assist you.`;
+      }
+      document.getElementById('replyDraftBox').value = draft;
+    }
+
+    function copyReply() {
+      const box = document.getElementById('replyDraftBox');
+      box.select();
+      navigator.clipboard.writeText(box.value);
+    }
+
+    function renderAll() {
+      // KPIs & Invoices
+      let totalOwed = 0, totalOverdue = 0, totalPaid = 0;
+      const invHtml = state.invoices.map(inv => {
+        if (inv.status === 'PAID') totalPaid += inv.amount;
+        else {
+          totalOwed += inv.amount;
+          if (inv.status === 'OVERDUE') totalOverdue += inv.amount;
+        }
+        const isOverdue = inv.status === 'OVERDUE';
+        const isPaid = inv.status === 'PAID';
+        return `
+          <div class="flex flex-wrap items-center justify-between p-3 rounded-xl border ${isOverdue ? 'bg-rose-50 border-rose-200' : isPaid ? 'bg-emerald-50/50 border-emerald-200' : 'bg-amber-50 border-amber-200'}">
+            <div>
+              <p class="font-semibold text-sm">${inv.client}</p>
+              <p class="text-xs text-slate-600">Tk ${inv.amount.toLocaleString()}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isOverdue ? 'bg-rose-600 text-white' : isPaid ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">${inv.status}</span>
+              ${!isPaid ? `<button onclick="markPaid(${inv.id})" class="text-xs bg-white border hover:bg-slate-100 px-2.5 py-1 rounded-lg font-medium">Mark Paid</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('invoiceList').innerHTML = invHtml;
+      document.getElementById('kpiTotalOwed').innerText = `Tk ${totalOwed.toLocaleString()}`;
+      document.getElementById('kpiTotalOverdue').innerText = `Tk ${totalOverdue.toLocaleString()}`;
+      document.getElementById('totalPaidDisplay').innerText = `Tk ${totalPaid.toLocaleString()}`;
+
+      // Stock
+      let lowStockCount = 0;
+      const stockHtml = state.stock.map(item => {
+        const isLow = item.qty <= item.min;
+        if (isLow) lowStockCount++;
+        return `
+          <div class="flex flex-wrap items-center justify-between p-3 rounded-xl border ${isLow ? 'bg-rose-50 border-rose-200' : 'bg-white'}">
+            <div>
+              <p class="font-semibold text-sm">${item.name}</p>
+              <p class="text-xs text-slate-500">In Stock: <strong>${item.qty}</strong> (Reorder at ≤ ${item.min})</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateStock(${item.id}, -1)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold">-1 Sale</button>
+              <button onclick="updateStock(${item.id}, 10)" class="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 rounded-lg text-xs font-bold">+10 Restock</button>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isLow ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}">${isLow ? 'REORDER' : 'OK'}</span>
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('stockList').innerHTML = stockHtml;
+      document.getElementById('kpiLowStock').innerText = lowStockCount;
+
+      // Leads
+      let pendingLeads = 0;
+      const leadHtml = state.leads.map(lead => {
+        const isPending = lead.status === 'FOLLOW_UP';
+        if (isPending) pendingLeads++;
+        return `
+          <div class="flex flex-wrap items-center justify-between p-3 rounded-xl border ${isPending ? 'bg-blue-50/50 border-blue-200' : 'bg-white'}">
+            <div>
+              <p class="font-semibold text-sm">${lead.name} <span class="text-xs font-normal text-slate-500">(${lead.phone})</span></p>
+              <p class="text-xs text-slate-600">${lead.note}</p>
+            </div>
+            <div>
+              ${isPending
+                ? `<button onclick="markContacted(${lead.id})" class="text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg">FOLLOW UP</button>`
+                : `<span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">CONTACTED</span>`}
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('leadList').innerHTML = leadHtml;
+      document.getElementById('kpiPendingLeads').innerText = pendingLeads;
+
+      // Messages (Pin Complaints at top)
+      const sortedMsgs = [...state.messages].sort((a, b) => (a.type === 'COMPLAINT' ? -1 : 1));
+      let complaintCount = 0;
+      const msgHtml = sortedMsgs.map(msg => {
+        const isComp = msg.type === 'COMPLAINT';
+        if (isComp) complaintCount++;
+        return `
+          <div onclick="selectMessage(${msg.id})" class="cursor-pointer p-3 rounded-xl border transition hover:shadow-sm ${isComp ? 'bg-rose-50 border-rose-200' : 'bg-white'}">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-semibold text-xs text-slate-700">${msg.sender}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isComp ? 'bg-rose-600 text-white' : msg.type === 'PRAISE' ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">${msg.type}</span>
+            </div>
+            <p class="text-sm text-slate-800">"${msg.text}"</p>
+          </div>`;
+      }).join('');
+      document.getElementById('messageList').innerHTML = msgHtml;
+      document.getElementById('kpiUrgentComplaints').innerText = complaintCount;
+    }
+
+    renderAll();
+    calcPricing();
+    selectMessage(state.messages[0].id);
+  </script>
 </body>
 </html>
-
-
-
-
